@@ -227,9 +227,7 @@ npm run test:e2e
 
 ## Evidencia de ejecución
 
-![Pruebas de sistema HTTP — terminal e2e](https://github.com/llipiterdev/registry/raw/main/docs/img/image-1.png)
-
-![Pruebas de sistema HTTP — Postman](https://github.com/llipiterdev/registry/raw/main/docs/img/image-3.png)
+![Pruebas de sistema HTTP — terminal e2e](https://github.com/llipiterdev/registry/raw/main/docs/img/image-2.png)
 
 ## Equivalencia Java
 
