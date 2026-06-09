@@ -23,3 +23,28 @@ Ver [`integrantes.txt`](https://github.com/llipiterdev/registry/blob/main/integr
 - Caso de uso: [`registry.usecase.ts`](https://github.com/llipiterdev/registry/blob/main/src/application/usecase/registry.usecase.ts)
 - Controlador: [`registry.controller.ts`](https://github.com/llipiterdev/registry/blob/main/src/delivery/rest/registry.controller.ts)
 - Repositorio: [`registry.repository.ts`](https://github.com/llipiterdev/registry/blob/main/src/infrastructure/persistence/registry.repository.ts)
+
+# Tipos de pruebas
+
+| Tipo | Qué valida | Herramienta | Ubicación en el proyecto |
+|------|-----------|-------------|--------------------------|
+| **Unitaria / Mock** | Lógica de `Registry` aislada, sin BD real | Jest mocks | `src/application/usecase/registry-with-mock.spec.ts` |
+| **Integración** | `Registry` + `RegistryRepository` con BD real en memoria | Jest + SQLite | `src/application/usecase/registry.spec.ts` |
+| **Sistema (HTTP)** | Endpoint completo `POST /register` como caja negra | supertest | `test/delivery/rest/registry.controller.e2e-spec.ts` |
+
+## Diferencias clave
+
+- **Unitarias/Mocks:** no levantan infraestructura; simulan el puerto con `jest.fn()`.
+- **Integración:** verifican persistencia real (`existsById`, `findById`).
+- **Sistema:** no conocen clases internas; solo envían HTTP y validan status + body.
+
+## Equivalencias con el taller Java
+
+| Java | NestJS |
+|------|--------|
+| JUnit | Jest |
+| Mockito `when/verify/never` | Jest `mockReturnValue/toHaveBeenCalled/not.toHaveBeenCalled` |
+| H2 | better-sqlite3 `:memory:` |
+| TestRestTemplate | supertest |
+| JaCoCo | Jest coverage (`coverage/lcov-report/index.html`) |
+
